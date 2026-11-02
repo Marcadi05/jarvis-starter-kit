@@ -6,7 +6,7 @@ This file provides guidance to Claude Code when working in this workspace.
 
 ## What This Is
 
-Ce workspace est le Jarvis personnel de [VOTRE NOM]. Il a été créé avec le Jarvis Starter Kit pour servir d'assistant IA personnel au quotidien.
+Ce workspace est le Jarvis personnel de Marc Hardy. Il a été créé avec le Jarvis Starter Kit pour servir d'assistant IA personnel au quotidien.
 
 **Ce fichier (CLAUDE.md) est la fondation.** Il est automatiquement chargé au début de chaque session. Gardez-le à jour, c'est la source de vérité unique sur la façon dont Claude doit comprendre et opérer dans ce workspace.
 
@@ -14,10 +14,14 @@ Ce workspace est le Jarvis personnel de [VOTRE NOM]. Il a été créé avec le J
 
 ## Who I Am
 
-> Cette section sera remplie automatiquement lors de l'installation initiale via le module `/install module-installs/jarvis-install`.
-> Elle peut ensuite évoluer au fil du temps quand votre situation change.
+> Détails complets dans `context/CONTEXT.md`. Cette section évolue quand ma situation change.
 
-[À REMPLIR PAR LE MODULE D'INSTALLATION]
+- **Marc Hardy**, étudiant en communication et marketing digital à l'ISEG Paris (en L3, 2026-2027), basé à Saint-Cloud
+- Autodidacte en trading/investissement, marketing digital et IA. Créateur de Harex, app de trading fondamental sur le G10 (`~/Documents/Harex`)
+- Site personnel en ligne : marchardy.fr. Agence de marketing digital et contenu en construction
+- Projet en cours : Apreneur Market, marketplace d'experts IA (homepage dans `livrables/sites-web/`)
+- Priorité actuelle (oct. 2026) : chercher du travail pour se créer un capital de revenus, tout en continuant à monter en compétences
+- Objectif long terme : indépendance financière, études comme sécurité
 
 ---
 

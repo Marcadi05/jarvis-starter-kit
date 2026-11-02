@@ -8,6 +8,7 @@
 ## Qui je suis
 
 - **Prénom :** Marc Hardy
+- **Âge :** 21 ans
 - **Ville / Pays :** Saint-Cloud, Île-de-France (France)
 - **Situation actuelle :** Étudiant qui se forme en autodidacte sur le trading, l'investissement, le marketing digital et l'IA, en parallèle de ses études
 - **Profil dominant :** Étudiant (avec une forte dimension entrepreneuriale en construction)
@@ -24,7 +25,7 @@ Je suis étudiant en communication et marketing digital, passionné de technolog
 
 **Étudiant :**
 - Domaine d'études : Communication et marketing digital
-- Niveau / Année : Licence 2, passage en Licence 3 pour 2026-2027
+- Niveau / Année : Licence 3 (2026-2027), passage validé
 - École ou université : ISEG Paris
 
 ---
@@ -33,7 +34,10 @@ Je suis étudiant en communication et marketing digital, passionné de technolog
 
 ### Objectifs court terme (3 à 6 mois)
 
-- **Trading / Investissement (priorité n°1)** : générer des premiers revenus de cette activité, démarrée il y a environ deux mois
+- **Recherche de stage (lancée en octobre 2026)** : stage de 3 mois minimum, à partir d'avril 2027, en lien direct avec la communication et le marketing, pour me créer un capital de revenus. CV de référence : design Canva "CV Marc Hardy Saha Kontcheu 2026" (PDF : `~/Downloads/CV-Marc-Hardy-2026.pdf`). Portfolio marchardy.fr nettoyé et à jour (oct. 2026)
+- **Capital de revenus** : constituer une épargne de départ, qui servira ensuite au trading et à réinvestir
+- **Montée en compétences** : continuer à développer mes compétences avec les ressources dont je dispose
+- **Trading / Investissement** : activité de fond, outillée par Harex (voir projets)
 - **Agence de marketing digital** : poser les bases de ma propre agence pour proposer mes services aux entreprises (acquisition et conversion de clients via des stratégies apprises en autodidacte, plus intégration de workflows IA dans leur structure interne), en visant des compétences valorisées et un statut d'auto-entrepreneur
 - **Création de contenu en ligne** : me lancer sur les réseaux sociaux pour transmettre des connaissances et bâtir une communauté fidèle (besoin actuel : idées de création et motivation)
 - **Études** : valider ma licence puis mon master, les trois objectifs ci-dessus renforçant directement l'obtention de mes diplômes
@@ -52,8 +56,13 @@ Je suis étudiant en communication et marketing digital, passionné de technolog
 
 Liste des projets ou chantiers actifs sur lesquels je veux que Claude m'aide :
 
+- **Harex** : application de trading fondamental que j'ai créée. Terminal de veille macroéconomique sur les 10 devises du G10 : collecte de données officielles gratuites, biais directionnel argumenté par devise (court/moyen/long terme), calendrier, taux implicites, force des devises, corrélations, positionnement CFTC. Code dans `~/Documents/Harex` (Next.js, lanceur `~/Desktop/Harex.command`, version en ligne harex-omega.vercel.app, dépôt GitHub privé). Nommée Harex depuis le 12/10/2026 (anciens noms FXMI, Mano)
+- **Site web marchardy.fr** : mon portfolio, en ligne (domaine OVH, hébergé sur Vercel, projet `marc-hardy-portfolio-proto`). Code source : `~/Downloads/vs code/site-officiel-prototype` (dépôt git local depuis le 26/10/2026, déploiement avec le CLI Vercel : `vercel deploy --prod`). Nettoyé et republié le 29/10/2026 : positionnement étudiant en recherche de stage, plus de compteurs ni de résultats inventés. Harex ajouté aux projets, bouton e-mail en contact, `www.marchardy.fr` redirigé vers `marchardy.fr`. CV en ligne à jour (design Canva "CV Marc Hardy Saha Kontcheu 2026", exporté dans `assets/files/CV-Marc-Hardy.pdf`)
 - **Auto-formation gratuite** : me former sur mes différentes branches (trading, marketing digital, IA) via YouTube et diverses plateformes, en maximisant les connaissances et compétences acquises gratuitement
 - **Tests pratiques avec mes moyens actuels** : workflows IA simples, analyses de marché simulées, création de sites web avec différents outils, faute de budget pour lancer mes activités à grande échelle
+- **Apreneur Market** : marketplace connectant experts IA et diplômés d'une académie à des entreprises (homepage et prompt Claude Design dans `livrables/sites-web/`)
+- **Routine TikTok virale quotidienne** : routine cloud avec mémoire dans `tiktok-memory/log.md` pour alimenter la création de contenu
+- **Clipper** : app locale qui découpe des vidéos YouTube longues en clips de 2 à 5 min et les publie sur une chaîne dédiée (`~/Developer/Clipper`, hors iCloud ; phase 1 codée le 30/10/2026)
 - **Side jobs rémunérés** : générer une épargne de départ (échanger mon temps contre de l'argent maintenant, avant de faire travailler l'argent pour moi plus tard)
 
 ---
@@ -80,6 +89,4 @@ Me faire gagner du temps : répondre directement à mes questions, me fournir de
 
 ## Notes importantes
 
-> Cette section se remplira au fil du temps avec les éléments de contexte qui émergent naturellement dans mes sessions avec Claude.
-
-[VIDE INITIALEMENT - SE REMPLIRA AU FIL DU TEMPS]
+- Mes projets (Orion, ELIOS, agent vocal, Origin Creator Lab, Apreneur Market) sont des tests et des expérimentations, sans résultat chiffré ni client. Ne jamais présenter de chiffres ou de clients inventés dans le CV, le site ou les candidatures : formuler honnêtement en projets personnels et prototypes.

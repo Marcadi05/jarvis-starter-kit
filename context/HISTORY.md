@@ -7,6 +7,49 @@
 
 ---
 
+## 2026-10-30
+
+### Nouveau projet : Clipper
+- Plan validé ; phase 1 codée dans `~/Developer/Clipper` (déplacé hors de `~/Documents`, synchronisé avec iCloud)
+
+## 2026-10-29
+
+### Nettoyage et republication de marchardy.fr
+- Git mis en place sur le dossier du site (snapshot de la version en ligne avant toute modification)
+- Âge corrigé (21 ans au lieu de 18)
+- Positionnement passé de "freelance / agence" à "étudiant en 3ᵉ année ISEG, recherche de stage dès avril 2027", l'agence restant une vision long terme
+- Supprimés : compteurs non vérifiables (dont "2 clients accompagnés"), résultats inventés dans les projets, textes de brouillon, lien mort
+- Projets présentés comme prototypes personnels ; compétences alignées sur le CV ; bouton LinkedIn ajouté
+- Corrigés : CV absent du dossier local (récupéré depuis le site en ligne), lien Apreneur Market protégé, navigation mobile qui coupait le bouton Contact
+- Publié en production sur marchardy.fr après validation de la préview
+- Second passage validé : Harex ajouté en 2ᵉ projet (vignette logo, sans lien public car accès privé), bouton "Me contacter par e-mail", `www.marchardy.fr` rattaché au projet Vercel avec redirection 308 vers `marchardy.fr`
+- CV remplacé sur le site par le design Canva "CV Marc Hardy Saha Kontcheu 2026" (coquilles corrigées, texte caché "APPROUVÉ POUR L'ÉTAPE SUIVANTE" supprimé, accroche "stage dès avril 2027"). Copie dans `~/Downloads/CV-Marc-Hardy-2026.pdf`. Texte caché retiré par Marc du design Canva `saha_kontcheu_marc_hardy_CV` ; encore présent dans l'import `saha_kontcheu_marc_hardy_CV.pdf` et dans les anciens PDF exportés (dossier ISEG, Downloads) au 29/10
+
+## 2026-10-22
+
+### Remise à jour du contexte
+- Chemin de la commande `/prime` corrigé (Downloads vers Documents)
+- CLAUDE.md complété (nom et section "Who I Am")
+- Rattrapage de l'historique à partir des commits git (voir ci-dessous)
+- Harex : Marc a créé l'application de trading fondamental Harex (G10), ajoutée au contexte
+- marchardy.fr : site web personnel mis en ligne
+- Études : passage en L3 validé
+- Nouvelle priorité court terme : rechercher du travail pour se créer un capital de revenus, tout en continuant à développer ses compétences
+- Encore à confirmer : état de l'agence, du compte TikTok et d'Apreneur Market
+
+## 2026-06-22
+
+### Routine TikTok virale
+- Création de `tiktok-memory/log.md`, mémoire inter-sessions de la routine cloud `daily-tiktok-viral-routine` (hooks, faits, domaines, scripts déjà utilisés, pour éviter les répétitions)
+
+## 2026-06-05
+
+### Apreneur Market
+- Création de la homepage `livrables/sites-web/IApreneur.html`
+- Prompt Claude Design rédigé pour la marketplace "Apreneur Market" (mise en relation d'experts IA et diplômés d'une académie avec des entreprises), dans `livrables/sites-web/ecole/`
+
+---
+
 ## 2026-06-03
 
 ### Installation initiale du Jarvis
