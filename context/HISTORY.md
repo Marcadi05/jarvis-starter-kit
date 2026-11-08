@@ -7,6 +7,16 @@
 
 ---
 
+## 2026-11-07
+
+### Harex : calendrier enrichi et mise à jour de sécurité
+- Travail du 27/10 sur les templates (espaces de travail de 1 à 4 modules, sous-templates) commité et poussé
+- Calendrier : colonnes « Haut » / « Bas » (fourchette du consensus, source Econoday), valeurs réelles pour les PMI, enquêtes et décisions (Econoday, puis Nasdaq), revérification après chaque publication (+2 à +120 min)
+- Version en ligne : calendrier rafraîchi toutes les 4 min tant qu'une page est ouverte (avant : une fois par jour)
+- Next.js 16.4.0 → 16.4.5 (faille critique d'exécution de code à distance), zod mis à jour
+- Déployé sur harex-omega.vercel.app, Harex relancé sur le Mac
+- Point de vigilance : Econoday et Nasdaq en usage strictement personnel, à retirer si Harex devient public ou commercial
+
 ## 2026-10-30
 
 ### Nouveau projet : Clipper

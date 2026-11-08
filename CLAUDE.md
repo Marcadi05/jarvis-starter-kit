@@ -20,7 +20,7 @@ Ce workspace est le Jarvis personnel de Marc Hardy. Il a été créé avec le Ja
 - Autodidacte en trading/investissement, marketing digital et IA. Créateur de Harex, app de trading fondamental sur le G10 (`~/Documents/Harex`)
 - Site personnel en ligne : marchardy.fr. Agence de marketing digital et contenu en construction
 - Projet en cours : Apreneur Market, marketplace d'experts IA (homepage dans `livrables/sites-web/`)
-- Priorité actuelle (oct. 2026) : chercher du travail pour se créer un capital de revenus, tout en continuant à monter en compétences
+- Priorité actuelle (nov. 2026) : décrocher un stage com/marketing de 3 mois minimum dès avril 2027 pour se créer un capital de revenus, tout en continuant à monter en compétences
 - Objectif long terme : indépendance financière, études comme sécurité
 
 ---
