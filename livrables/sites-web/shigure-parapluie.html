@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parapluie Shigure</title>
+<meta name="description" content="Shigure, wagasa de bambou et de papier huilé pour les averses de Paris. Marque fictive, page de démonstration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Idée : une nuit de pluie à Gifu. Le parapluie est la seule source de couleur vive, la page reste à l'encre. */
+:root {
+  --yoru: #101b2d;      /* nuit indigo, fond */
+  --ai: #1e3250;        /* indigo clair, filets et calligraphie */
+  --washi: #ece3cf;     /* papier, texte principal */
+  --nezumi: #a3afc0;    /* gris souris, texte secondaire */
+  --shu: #e8553a;       /* vermillon, action */
+  --tint: #2a1418;      /* fond de la section Composer, suit la couleur choisie */
+  --display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--yoru); color: var(--washi); font-family: var(--body); font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+h1, h2, h3, p, dl, dd, ol { margin: 0; padding: 0; }
+ol { list-style: none; }
+h1, h2 { font-family: var(--display); font-weight: 800; text-wrap: balance; letter-spacing: -0.015em; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--washi); outline-offset: 3px; }
+canvas { display: block; }
+
+.bar { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 22px clamp(16px, 4vw, 48px); }
+.logo { font-family: var(--display); font-weight: 800; font-size: 20px; text-decoration: none; }
+.logo span { margin-right: 8px; }
+.bar nav { display: flex; gap: clamp(14px, 2.4vw, 30px); font-size: 15px; }
+.bar nav a { text-decoration: none; color: var(--nezumi); }
+.bar nav a:hover { color: var(--washi); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Hero */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 520px) 1fr; grid-template-rows: auto 1fr; min-height: 740px; padding: 104px clamp(16px, 4vw, 48px) 44px; background: linear-gradient(180deg, #0c1524 0%, var(--yoru) 62%, #17263c 100%); overflow: hidden; }
+.stage { position: absolute; inset: 0; z-index: 1; touch-action: pan-y; }
+.stage canvas { width: 100%; height: 100%; cursor: pointer; }
+.kanji { position: absolute; z-index: 0; right: clamp(12px, 4vw, 56px); top: 76px; writing-mode: vertical-rl; font-family: var(--display); font-weight: 800; font-size: clamp(120px, 19vw, 280px); line-height: 1; color: var(--ai); user-select: none; }
+.hero-copy, .hero-ctl { position: relative; z-index: 2; grid-column: 1; }
+.eyebrow { font-size: 14px; letter-spacing: 0.08em; color: var(--nezumi); }
+h1 { font-size: clamp(46px, 6.2vw, 88px); line-height: 1.03; margin: 14px 0 20px; }
+.lede { max-width: 44ch; color: var(--washi); }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 26px; }
+.cta { display: inline-block; padding: 13px 26px; background: var(--shu); color: #150b08; font-weight: 700; text-decoration: none; border: 1px solid var(--shu); transition: background .2s, color .2s; }
+.cta:hover { background: transparent; color: var(--washi); }
+.from { color: var(--nezumi); font-size: 15px; }
+.hero-ctl { align-self: end; display: grid; gap: 14px; margin-top: 34px; pointer-events: none; }
+.hero-ctl > * { pointer-events: auto; }
+.ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ctl { padding: 7px 13px; border: 1px solid #3a4c68; font-size: 14px; background: rgba(16, 27, 45, .7); transition: border-color .15s, background .15s; }
+.ctl:hover { border-color: var(--washi); }
+.ctl[aria-pressed="true"] { background: var(--washi); color: var(--yoru); border-color: var(--washi); }
+.ctl span[lang] { margin-right: 6px; font-family: var(--display); }
+.sw { width: 28px; height: 28px; border-radius: 50%; background: rgb(var(--c)); border: 2px solid transparent; box-shadow: inset 0 0 0 1px rgba(236, 227, 207, .4); transition: transform .15s; }
+.sw:hover { transform: scale(1.12); }
+.sw[aria-pressed="true"] { border-color: var(--washi); box-shadow: inset 0 0 0 2px var(--yoru); }
+.hint { font-size: 14px; color: var(--nezumi); max-width: 46ch; }
+
+/* Sections */
+section.block { padding: clamp(64px, 9vw, 120px) clamp(16px, 4vw, 48px); }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.head { display: flex; gap: 22px; align-items: flex-start; margin-bottom: clamp(30px, 4vw, 52px); }
+.vert { writing-mode: vertical-rl; font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.15; color: var(--shu); }
+h2 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1.08; }
+.sub { margin-top: 12px; max-width: 58ch; color: var(--nezumi); }
+
+/* Culture */
+#culture { padding-bottom: 0; }
+.years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.5vw, 44px); }
+.years li { border-top: 1px solid var(--ai); padding-top: 14px; }
+.year { font-family: var(--display); font-weight: 800; font-size: clamp(50px, 6vw, 80px); line-height: 1; color: var(--shu); font-variant-numeric: tabular-nums; }
+.years h3 { margin: 12px 0 6px; font-size: 18px; font-weight: 700; }
+.years p { color: var(--nezumi); font-size: 15.5px; }
+.years .lyric { margin-top: 12px; font-family: var(--display); font-weight: 800; font-size: 19px; color: var(--washi); }
+.years .lyric-fr { margin-top: 2px; font-size: 14.5px; text-wrap: balance; }
+
+/* Fabrication */
+.build { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 64px); align-items: center; }
+.top-canvas { width: 100%; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+.top-canvas:active { cursor: grabbing; }
+.steps { border-top: 1px solid var(--ai); }
+.step { display: grid; grid-template-columns: 54px 1fr; gap: 4px 12px; width: 100%; padding: 15px 8px 15px 12px; text-align: left; border-bottom: 1px solid var(--ai); border-left: 3px solid transparent; transition: background .2s, border-color .2s; }
+.step:hover { background: rgba(236, 227, 207, .05); }
+.step[aria-pressed="true"] { border-left-color: var(--shu); background: rgba(236, 227, 207, .07); }
+.step .k { grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.1; }
+.step strong { font-weight: 700; }
+.step .d { color: var(--nezumi); font-size: 15.5px; }
+.step[aria-pressed="true"] .d { color: var(--washi); }
+.below { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+.ghost { padding: 8px 16px; border: 1px solid #3a4c68; font-size: 15px; }
+.ghost:hover { border-color: var(--washi); }
+
+/* Composer */
+#composer { background: var(--tint); transition: background .5s; }
+.compose { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 64px); align-items: center; }
+.group { padding: 18px 0; border-top: 1px solid rgba(236, 227, 207, .22); }
+.group h3 { margin: 0 0 12px; font-size: 14px; font-weight: 500; letter-spacing: .06em; color: var(--nezumi); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { display: flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid rgba(236, 227, 207, .3); font-size: 15.5px; transition: border-color .15s, background .15s; }
+.opt:hover { border-color: var(--washi); }
+.opt[aria-pressed="true"] { background: var(--washi); color: #16110d; border-color: var(--washi); }
+.opt b { font-weight: 700; }
+.opt i { width: 15px; height: 15px; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 0 1px rgba(236, 227, 207, .5); }
+.opt span[lang] { font-family: var(--display); font-weight: 800; }
+.total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid rgba(236, 227, 207, .22); }
+.price { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 4.4vw, 52px); line-height: 1; font-variant-numeric: tabular-nums; }
+.total button.cta { cursor: pointer; }
+#recap { min-height: 3.2em; margin-top: 14px; font-size: 15.5px; }
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.paris { margin-top: 16px; font-size: 15.5px; }
+.specs dt { font-size: 13px; color: rgba(236, 227, 207, .75); }
+.specs dd { font-family: var(--display); font-weight: 500; font-size: 20px; font-variant-numeric: tabular-nums; }
+
+/* Entretien */
+.care { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 3vw, 36px); }
+.care > div { border-top: 1px solid var(--ai); padding-top: 14px; }
+.care dt { display: flex; align-items: baseline; gap: 10px; font-weight: 700; margin-bottom: 8px; }
+.care dt span { font-family: var(--display); font-weight: 800; font-size: 30px; color: var(--shu); }
+.care dd { color: var(--nezumi); font-size: 15.5px; }
+
+footer { padding: 28px clamp(16px, 4vw, 48px) 40px; border-top: 1px solid var(--ai); color: var(--nezumi); font-size: 14px; }
+footer p { max-width: 1180px; margin: 0 auto; }
+
+@media (max-width: 860px) {
+  .hero { display: flex; flex-direction: column; min-height: 0; padding-bottom: 28px; }
+  .hero-copy { order: 1; }
+  .stage { order: 2; position: relative; inset: auto; height: 440px; margin: 10px calc(-1 * clamp(16px, 4vw, 48px)) 0; }
+  .hero-ctl { order: 3; margin-top: 8px; align-self: stretch; }
+  .kanji { top: 70px; opacity: .75; }
+  .build, .compose, .years { grid-template-columns: minmax(0, 1fr); }
+  .care { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .bar nav a:nth-child(2), .bar nav a:nth-child(4) { display: none; }
+  .care { grid-template-columns: minmax(0, 1fr); }
+  .kanji { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#hero"><span lang="ja">時雨</span>Shigure</a>
+  <nav aria-label="Sections">
+    <a href="#culture">Culture</a>
+    <a href="#fabrication">Fabrication</a>
+    <a href="#composer">Composer</a>
+    <a href="#entretien">Entretien</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="kanji" lang="ja" aria-hidden="true">時雨</div>
+  <div class="stage">
+    <canvas id="rain" tabindex="0" role="img" aria-label="Un parapluie japonais sous la pluie. Les gouttes se brisent sur sa toile de papier. Flèches gauche et droite pour le déplacer, Entrée pour l'ouvrir ou le fermer."></canvas>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">Wagasa, <span lang="ja">和傘</span>, pour les averses de Paris</p>
+    <h1>Paris sous la pluie, façon estampe.</h1>
+    <p class="lede">48 baleines de bambou, un washi huilé, un montage à la main. Du musée Guimet à la rue Sainte-Anne, vous marchez sous votre propre estampe, et chaque goutte sonne sur le papier.</p>
+    <div class="cta-row">
+      <a class="cta" href="#composer">Composer le mien</a>
+      <span class="from">à partir de 240 €</span>
+    </div>
+  </div>
+  <div class="hero-ctl">
+    <div class="ctl-row" aria-label="Actions">
+      <button class="ctl" id="toggleOpen" type="button">Fermer le parapluie</button>
+      <button class="ctl" id="toggleSound" type="button">Écouter la pluie</button>
+    </div>
+    <div class="ctl-row" role="group" aria-label="Force de la pluie">
+      <button class="ctl" type="button" data-rain="kosame"><span lang="ja">小雨</span>Fine</button>
+      <button class="ctl" type="button" data-rain="honburi"><span lang="ja">本降り</span>Soutenue</button>
+      <button class="ctl" type="button" data-rain="yudachi"><span lang="ja">夕立</span>Orage</button>
+    </div>
+    <div class="ctl-row" role="group" aria-label="Couleur du papier">
+      <button class="sw" type="button" data-color="shu" style="--c:214,62,38" aria-label="Vermillon"></button>
+      <button class="sw" type="button" data-color="ai" style="--c:46,92,158" aria-label="Indigo"></button>
+      <button class="sw" type="button" data-color="kaki" style="--c:168,100,44" aria-label="Kakishibu"></button>
+      <button class="sw" type="button" data-color="sumi" style="--c:66,66,78" aria-label="Encre"></button>
+      <button class="sw" type="button" data-color="moegi" style="--c:122,142,58" aria-label="Pousse verte"></button>
+    </div>
+    <p class="hint">Bougez le curseur ou glissez le doigt : le parapluie vous suit et protège le sol. Touchez-le pour l'ouvrir ou le fermer.</p>
+  </div>
+</section>
+
+<section class="block" id="culture">
+  <div class="wrap">
+    <div class="head">
+      <div class="vert" lang="ja" aria-hidden="true">文化</div>
+      <div>
+        <h2>Paris regarde cette pluie depuis 1887.</h2>
+      </div>
+    </div>
+    <ol class="years">
+      <li>
+        <div class="year">1857</div>
+        <h3>Hiroshige grave l'averse</h3>
+        <p>Des passants surpris par la pluie sur le pont d'Ōhashi, dans les <em>Cent vues célèbres d'Edo</em>.</p>
+      </li>
+      <li>
+        <div class="year">1887</div>
+        <h3>Van Gogh la peint à Paris</h3>
+        <p>En plein japonisme, il copie l'estampe à l'huile. La pluie d'Edo entre dans la peinture parisienne.</p>
+      </li>
+      <li>
+        <div class="year">1925</div>
+        <h3>Le janome devient comptine</h3>
+        <p>Dans <em>Amefuri</em>, une maman vient chercher son enfant sous la pluie avec son janome.</p>
+        <p class="lyric" lang="ja">じゃのめで おむかえ うれしいな</p>
+        <p class="lyric-fr">« Elle vient me chercher avec son janome, quel bonheur. »</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="fabrication">
+  <div class="wrap">
+    <div class="head">
+      <div class="vert" lang="ja" aria-hidden="true">製法</div>
+      <div>
+        <h2>Cinq gestes, du bambou au papier.</h2>
+        <p class="sub">Vue de dessous, côté baleines. Choisissez une étape pour voir le parapluie se construire, puis lancez-le d'un geste : l'eau s'envole une fois le papier collé.</p>
+      </div>
+    </div>
+    <div class="build">
+      <canvas class="top-canvas" id="build" role="img" aria-label="Le parapluie vu de dessous, à l'étape sélectionnée. Faites-le tourner en le glissant."></canvas>
+      <div>
+        <ol class="steps">
+          <li><button class="step" type="button" data-step="0"><span class="k" lang="ja">竹</span><strong>Fendre le bambou</strong><span class="d">Une seule tige donne les 48 baleines. Elles restent dans leur ordre : une fois fermé, le parapluie reforme la tige d'origine.</span></button></li>
+          <li><button class="step" type="button" data-step="1"><span class="k" lang="ja">糸</span><strong>Nouer les fils</strong><span class="d">Des fils de couleur relient les baleines autour du moyeu. Ils tiennent la structure et dessinent le motif vu de dessous.</span></button></li>
+          <li><button class="step" type="button" data-step="2"><span class="k" lang="ja">紙</span><strong>Coller le washi</strong><span class="d">Le papier de mûrier est découpé panneau par panneau, puis collé baleine après baleine.</span></button></li>
+          <li><button class="step" type="button" data-step="3"><span class="k" lang="ja">油</span><strong>Huiler le papier</strong><span class="d">Une huile siccative, lin ou tung, rend le papier imperméable et un peu translucide.</span></button></li>
+          <li><button class="step" type="button" data-step="4"><span class="k" lang="ja">陽</span><strong>Sécher au soleil</strong><span class="d">Le parapluie sèche ouvert jusqu'à ce que l'huile ait durci. Il est prêt pour sa première pluie.</span></button></li>
+        </ol>
+        <div class="below">
+          <button class="ghost" id="replay" type="button">Rejouer la fabrication</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="composer">
+  <div class="wrap">
+    <div class="head">
+      <div class="vert" lang="ja" aria-hidden="true">誂え</div>
+      <div>
+        <h2>Composez votre Shigure.</h2>
+        <p class="sub">Partez d'une balade ou choisissez tout vous-même. Chaque choix s'applique tout de suite au parapluie, ici et sous la pluie en haut de la page.</p>
+      </div>
+    </div>
+    <div class="compose">
+      <canvas class="top-canvas" id="preview" role="img" aria-label="Aperçu du parapluie composé, vu de dessous."></canvas>
+      <div>
+        <div class="group">
+          <h3>Une balade, un parapluie</h3>
+          <div class="opts">
+            <button class="opt" type="button" data-preset="guimet"><b>Musée Guimet</b>Encre, janome</button>
+            <button class="opt" type="button" data-preset="anne"><b>Rue Sainte-Anne</b>Vermillon, uni</button>
+            <button class="opt" type="button" data-preset="branly"><b>Quai Branly</b>Indigo, katami</button>
+            <button class="opt" type="button" data-preset="monceau"><b>Parc Monceau</b>Pousse verte, janome</button>
+          </div>
+        </div>
+        <div class="group">
+          <h3>Couleur du papier</h3>
+          <div class="opts">
+            <button class="opt" type="button" data-color="shu" style="--c:214,62,38"><i></i>Vermillon</button>
+            <button class="opt" type="button" data-color="ai" style="--c:46,92,158"><i></i>Indigo</button>
+            <button class="opt" type="button" data-color="kaki" style="--c:168,100,44"><i></i>Kakishibu</button>
+            <button class="opt" type="button" data-color="sumi" style="--c:66,66,78"><i></i>Encre</button>
+            <button class="opt" type="button" data-color="moegi" style="--c:122,142,58"><i></i>Pousse verte</button>
+          </div>
+        </div>
+        <div class="group">
+          <h3>Motif</h3>
+          <div class="opts">
+            <button class="opt" type="button" data-motif="muji"><span lang="ja">無地</span>Uni</button>
+            <button class="opt" type="button" data-motif="janome"><span lang="ja">蛇の目</span>Janome, l'œil de serpent</button>
+            <button class="opt" type="button" data-motif="katami"><span lang="ja">片身</span>Katami, mi-partie</button>
+          </div>
+        </div>
+        <div class="group">
+          <h3>Diamètre ouvert</h3>
+          <div class="opts">
+            <button class="opt" type="button" data-size="78">78 cm</button>
+            <button class="opt" type="button" data-size="84">84 cm</button>
+            <button class="opt" type="button" data-size="96">96 cm</button>
+          </div>
+        </div>
+        <div class="total">
+          <div class="price" id="price" aria-live="polite">305 €</div>
+          <button class="cta" id="reserve" type="button">Réserver ce parapluie</button>
+        </div>
+        <p id="recap" role="status"></p>
+        <dl class="specs">
+          <div><dt>Baleines</dt><dd>48</dd></div>
+          <div><dt>Poids</dt><dd id="weight">650 g</dd></div>
+          <div><dt>Délai de montage</dt><dd>6 semaines</dd></div>
+        </dl>
+        <p class="paris">Livré à vélo dans Paris, avec sa housse en toile à bandoulière pour le métro. Essai sur rendez-vous, quartier Sainte-Anne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="entretien">
+  <div class="wrap">
+    <div class="head">
+      <div class="vert" lang="ja" aria-hidden="true">手入れ</div>
+      <div>
+        <h2>Quatre attentions, même un jour de grisaille.</h2>
+      </div>
+    </div>
+    <dl class="care">
+      <div><dt><span lang="ja">乾</span>Sécher</dt><dd>Après la pluie, laissez-le ouvert à l'ombre jusqu'à ce qu'il soit sec, avant de le refermer.</dd></div>
+      <div><dt><span lang="ja">蔵</span>Ranger</dt><dd>Gardez-le fermé, dans sa housse, tête vers le bas : l'eau ne stagne pas au sommet. Évitez les pièces humides et le plein soleil.</dd></div>
+      <div><dt><span lang="ja">風</span>Se méfier du vent</dt><dd>Le vent reste son point faible. Sur les ponts et les quais, refermez-le dès que les rafales arrivent.</dd></div>
+      <div><dt><span lang="ja">香</span>Patienter</dt><dd>Un parapluie neuf sent l'huile. L'odeur s'estompe avec le temps et les premières sorties.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <p>Page de démonstration. Shigure est une marque fictive : les prix, le poids, les délais, la livraison et l'essai sont inventés, et aucune commande n'est enregistrée.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var PI = Math.PI, TAU = PI * 2;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var COLORS = {
+    shu:   { name: 'Vermillon',    paper: [214, 62, 38],  tint: '#2a1418' },
+    ai:    { name: 'Indigo',       paper: [46, 92, 158],  tint: '#0f2341' },
+    kaki:  { name: 'Kakishibu',    paper: [168, 100, 44], tint: '#281b10' },
+    sumi:  { name: 'Encre',        paper: [66, 66, 78],   tint: '#16171d' },
+    moegi: { name: 'Pousse verte', paper: [122, 142, 58], tint: '#1b2113' }
+  };
+  var MOTIFS = { muji: { name: 'Uni', price: 0 }, janome: { name: 'Janome', price: 35 }, katami: { name: 'Katami', price: 60 } };
+  var SIZES = { 78: { price: 0, weight: 590 }, 84: { price: 30, weight: 650 }, 96: { price: 70, weight: 760 } };
+  var RAIN = {
+    kosame:  { count: 110, speed: 520, len: 12, wind: 12,  bed: 0.05 },
+    honburi: { count: 280, speed: 820, len: 22, wind: 36,  bed: 0.11 },
+    yudachi: { count: 560, speed: 1150, len: 34, wind: 110, bed: 0.2 }
+  };
+  var PRESETS = {
+    guimet:  { color: 'sumi',  motif: 'janome' },
+    anne:    { color: 'shu',   motif: 'muji' },
+    branly:  { color: 'ai',    motif: 'katami' },
+    monceau: { color: 'moegi', motif: 'janome' }
+  };
+  var WASHI = [236, 227, 207], BAMBOO = [201, 168, 108];
+  var BANDS = [0, 0.12, 0.25, 0.4, 0.58, 0.78, 0.9, 1];
+  var N = 48, DT = TAU / N;
+
+  var state = { color: 'shu', motif: 'janome', size: 84, rain: 'honburi', step: 4, open: true };
+
+  function clamp(v, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mix(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+  function rgb(c, m, al) {
+    m = m === undefined ? 1 : m;
+    var s = (c[0] * m | 0) + ',' + (c[1] * m | 0) + ',' + (c[2] * m | 0);
+    return al === undefined ? 'rgb(' + s + ')' : 'rgba(' + s + ',' + al + ')';
+  }
+  function ease(t) { return t * t * (3 - 2 * t); }
+  function paperOf() { return COLORS[state.color].paper; }
+
+  function motifColor(motif, paper, s, th) {
+    if (motif === 'janome') return (s > 0.58 && s < 0.78) ? WASHI : paper;
+    if (motif === 'katami') return Math.cos(th) > 0 ? paper : WASHI;
+    return paper;
+  }
+
+  /* Boucle commune : chaque scène n'est dessinée que si elle est visible. */
+  var scenes = [], last = 0, running = false;
+  function tick(now) {
+    var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now;
+    for (var i = 0; i < scenes.length; i++) if (scenes[i].visible) scenes[i].frame(dt);
+    if (!reduced) requestAnimationFrame(tick); else running = false;
+  }
+  function invalidate() {
+    if (!reduced || running) return;
+    running = true;
+    requestAnimationFrame(tick);
+  }
+  function register(scene, el) {
+    scene.visible = true;
+    scenes.push(scene);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        scene.visible = es[es.length - 1].isIntersecting;
+        invalidate();
+      }).observe(el);
+    }
+  }
+  function fit(canvas, onResize) {
+    function run() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      onResize(w, h);
+      invalidate();
+    }
+    run();
+    if ('ResizeObserver' in window) new ResizeObserver(run).observe(canvas);
+    else window.addEventListener('resize', run);
+  }
+
+  /* Son synthétisé : un fond de pluie et un petit coup sur le papier à chaque impact. */
+  var audio = {
+    ctx: null, on: false, buffer: null, bed: null, lastTick: 0,
+    start: function () {
+      if (!this.ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AC();
+        var len = this.ctx.sampleRate * 2, buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        this.buffer = buf;
+        var src = this.ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        var f = this.ctx.createBiquadFilter();
+        f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = 0.4;
+        this.bed = this.ctx.createGain();
+        this.bed.gain.value = 0;
+        src.connect(f); f.connect(this.bed); this.bed.connect(this.ctx.destination);
+        src.start();
+      }
+      this.ctx.resume();
+      this.on = true;
+      this.level();
+    },
+    stop: function () {
+      this.on = false;
+      if (this.bed) this.bed.gain.setTargetAtTime(0, this.ctx.currentTime, 0.2);
+    },
+    level: function () {
+      if (this.on && this.bed) this.bed.gain.setTargetAtTime(RAIN[state.rain].bed, this.ctx.currentTime, 0.3);
+    },
+    tick: function () {
+      if (!this.on) return;
+      var now = this.ctx.currentTime;
+      if (now - this.lastTick < 0.045) return;
+      this.lastTick = now;
+      var src = this.ctx.createBufferSource();
+      src.buffer = this.buffer;
+      var f = this.ctx.createBiquadFilter();
+      f.type = 'bandpass'; f.frequency.value = 800 + Math.random() * 1000; f.Q.value = 2.6;
+      var g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.3 + Math.random() * 0.25, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      src.connect(f); f.connect(g); g.connect(this.ctx.destination);
+      src.start(now, Math.random() * 1.8, 0.09);
+    }
+  };
+
+  /* Scène 1 : le parapluie de profil, vu légèrement de dessous, sous la pluie. */
+  function heroScene() {
+    var hero = document.getElementById('hero'), canvas = document.getElementById('rain');
+    var ctx = canvas.getContext('2d');
+    var copy = hero.querySelector('.hero-copy');
+    var w = 0, h = 0, mobile = false, L = 300, apexY = 140, gy = 600;
+    var ux = 0, tx = 0, tilt = 0, sway = 0, time = 0;
+    var t = reduced ? 1 : 0;
+    var K = 0.2;
+    var drops = [], splashes = [], ripples = [], drips = [];
+    var runoffL = 0, runoffR = 0, placed = false;
+
+    function spawn(p, anywhere) {
+      var r = RAIN[state.rain];
+      p.d = Math.random();
+      p.v = r.speed * lerp(0.75, 1.15, p.d);
+      p.len = r.len * lerp(0.6, 1.1, p.d);
+      p.x = Math.random() * (w + 240) - 120;
+      p.y = anywhere ? Math.random() * gy : -p.len - Math.random() * 120;
+      p.z = Math.random();
+    }
+    function fill() {
+      var target = Math.round(RAIN[state.rain].count * clamp(w / 1200, 0.42, 1.5));
+      while (drops.length < target) { var p = {}; spawn(p, true); drops.push(p); }
+      drops.length = target;
+    }
+    function bounds() {
+      var W = L * Math.sin(72 * PI / 180);
+      var min = W * 0.72, max = w - W * 0.72;
+      if (!mobile) min = Math.max(min, copy.getBoundingClientRect().right - hero.getBoundingClientRect().left + W * 0.5);
+      return [Math.min(min, max), max];
+    }
+    function geom() {
+      var phi = lerp(4, 72, ease(t)) * PI / 180;
+      return { W: L * Math.sin(phi), H: L * Math.cos(phi), phi: phi };
+    }
+    function P(g, s, th) {
+      var r = s * g.W;
+      return [r * Math.cos(th), g.H * Math.pow(s, 1.6) - r * Math.sin(th) * K];
+    }
+    function quad(g, s0, s1, a, b, c) {
+      var A = P(g, s0, a), B = P(g, s1, a), C = P(g, s1, b), D = P(g, s0, b);
+      ctx.fillStyle = ctx.strokeStyle = c;
+      ctx.beginPath();
+      ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(C[0], C[1]); ctx.lineTo(D[0], D[1]);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    function drawUmbrella(g) {
+      var paper = paperOf(), motif = state.motif, i, j, a, b, c, m, p, q;
+      var scale = L / 300;
+      ctx.save();
+      ctx.translate(ux, apexY);
+      ctx.rotate(tilt);
+      ctx.lineWidth = 0.7;
+      /* Intérieur, moitié du fond : le papier laisse passer un peu de lumière. */
+      for (i = 24; i < 48; i++) {
+        a = i * DT; b = a + DT;
+        for (j = 0; j < BANDS.length - 1; j++) {
+          c = motifColor(motif, paper, (BANDS[j] + BANDS[j + 1]) / 2, a + DT / 2);
+          m = (0.62 + 0.14 * BANDS[j]) * (i % 2 ? 1.05 : 0.95);
+          quad(g, BANDS[j], BANDS[j + 1], a, b, rgb(c, m));
+        }
+      }
+      if (t > 0.08) {
+        /* Baleines visibles de dessous. */
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 1.5 * scale;
+        ctx.strokeStyle = rgb(BAMBOO, 0.92);
+        ctx.beginPath();
+        for (i = 24; i <= 48; i++) {
+          p = P(g, 0.05, i * DT); q = P(g, 0.998, i * DT);
+          ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]);
+        }
+        ctx.stroke();
+        /* Fils décoratifs autour du moyeu. */
+        ctx.lineWidth = 1 * scale;
+        ctx.strokeStyle = rgb(WASHI, 1, 0.9);
+        ctx.beginPath();
+        for (i = 24; i <= 48; i++) {
+          p = P(g, i % 2 ? 0.17 : 0.27, i * DT);
+          if (i === 24) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = rgb(paper, 1.25);
+        ctx.beginPath();
+        for (i = 24; i <= 48; i++) {
+          p = P(g, i % 2 ? 0.27 : 0.17, i * DT);
+          if (i === 24) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+      }
+      /* Tiges de soutien, du coulisseau vers les baleines. */
+      var hubY = 0.84 * L * Math.cos(g.phi);
+      if (t > 0.08) {
+        ctx.lineWidth = 1.2 * scale;
+        ctx.strokeStyle = rgb(BAMBOO, 0.7);
+        ctx.beginPath();
+        for (i = 24; i <= 48; i += 2) {
+          p = P(g, 0.42, i * DT);
+          ctx.moveTo(0, hubY); ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+      }
+      /* Manche de bambou, avec ses nœuds et sa poignée ligaturée. */
+      var shaft = 1.22 * L, sw = 7 * scale;
+      ctx.fillStyle = rgb(BAMBOO, 0.86);
+      ctx.fillRect(-sw / 2, 0, sw, shaft);
+      ctx.fillStyle = rgb(BAMBOO, 0.55);
+      [0.48, 0.7].forEach(function (f) { ctx.fillRect(-sw / 2 - 0.5, shaft * f, sw + 1, 2.4 * scale); });
+      ctx.fillStyle = '#2a1a12';
+      ctx.fillRect(-sw / 2 - 1, shaft * 0.8, sw + 2, shaft * 0.2);
+      ctx.fillStyle = rgb(BAMBOO, 0.45);
+      for (var y = shaft * 0.8; y < shaft; y += 5 * scale) ctx.fillRect(-sw / 2 - 1, y, sw + 2, 1);
+      ctx.fillStyle = rgb(BAMBOO, 0.7);
+      ctx.fillRect(-sw * 1.05, hubY - 7 * scale, sw * 2.1, 14 * scale);
+      /* Toile extérieure, moitié avant. */
+      ctx.lineWidth = 0.7;
+      for (j = 0; j < BANDS.length - 1; j++) {
+        for (i = 0; i < 24; i++) {
+          a = i * DT; b = a + DT;
+          c = motifColor(motif, paper, (BANDS[j] + BANDS[j + 1]) / 2, a + DT / 2);
+          m = (0.78 + 0.34 * Math.max(0, Math.cos(a + DT / 2 - 2.1))) * (i % 2 ? 1.04 : 0.96) * (1 - 0.1 * BANDS[j]);
+          quad(g, BANDS[j], BANDS[j + 1], a, b, rgb(c, m));
+        }
+      }
+      /* Lignes de baleines sous le papier et bord de la toile. */
+      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(20,10,8,.22)';
+      ctx.beginPath();
+      for (i = 0; i <= 24; i++) {
+        for (j = 0; j < BANDS.length - 1; j++) {
+          p = P(g, BANDS[j], i * DT); q = P(g, BANDS[j + 1], i * DT);
+          ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]);
+        }
+      }
+      ctx.stroke();
+      ctx.lineWidth = 1.4 * scale;
+      ctx.strokeStyle = 'rgba(255,240,215,.34)';
+      ctx.beginPath();
+      for (i = 0; i <= 24; i++) {
+        p = P(g, 1, i * DT);
+        if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+      }
+      ctx.stroke();
+      /* Coiffe de papier au sommet. */
+      ctx.fillStyle = rgb(paper, 0.6);
+      ctx.fillRect(-6 * scale, -15 * scale, 12 * scale, 16 * scale);
+      ctx.fillStyle = rgb(WASHI, 0.85);
+      ctx.fillRect(-6 * scale, -6 * scale, 12 * scale, 2 * scale);
+      ctx.restore();
+    }
+
+    function frame(dt) {
+      var r = RAIN[state.rain], g, i, p;
+      time += dt;
+      if (reduced) { t = state.open ? 1 : 0; ux = tx; dt = 0; }
+      else {
+        t = clamp(t + (state.open ? 1 : -1) * dt / 0.95);
+        var prev = ux;
+        ux += (tx - ux) * clamp(dt * 5);
+        var v = dt > 0 ? (ux - prev) / dt : 0;
+        sway = Math.sin(time * 0.9) * 0.012;
+        tilt += (clamp(v / 2600, -0.2, 0.2) + sway + r.wind / 3000 - tilt) * clamp(dt * 5);
+      }
+      g = geom();
+      ctx.clearRect(0, 0, w, h);
+
+      /* La lanterne : le papier teinte l'air autour de lui. */
+      var paper = paperOf();
+      var glowR = (g.W + 60) * 1.5;
+      if (mobile) glowR = Math.min(glowR, apexY + g.H * 0.6);
+      var glow = ctx.createRadialGradient(ux, apexY + g.H * 0.6, 10, ux, apexY + g.H * 0.6, glowR);
+      glow.addColorStop(0, rgb(paper, 1, 0.26 * ease(t)));
+      glow.addColorStop(1, rgb(paper, 1, 0));
+      ctx.fillStyle = glow;
+      ctx.fillRect(ux - glowR, apexY + g.H * 0.6 - glowR, glowR * 2, glowR * 2);
+      /* Reflet sur le sol mouillé. */
+      ctx.save();
+      ctx.translate(ux, gy + 16);
+      ctx.scale(1, 0.14);
+      var ref = ctx.createRadialGradient(0, 0, 4, 0, 0, g.W * 1.1 + 40);
+      ref.addColorStop(0, rgb(paper, 1, 0.42));
+      ref.addColorStop(1, rgb(paper, 1, 0));
+      ctx.fillStyle = ref;
+      ctx.beginPath(); ctx.arc(0, 0, g.W * 1.1 + 40, 0, TAU); ctx.fill();
+      ctx.restore();
+
+      /* Mise à jour de la pluie et collisions avec la toile. */
+      var c = Math.cos(-tilt), s = Math.sin(-tilt), hits = 0;
+      for (i = 0; i < drops.length; i++) {
+        p = drops[i];
+        p.x += r.wind * dt;
+        p.y += p.v * dt;
+        var dx = p.x - ux, dy = p.y - apexY;
+        var lx = dx * c - dy * s, ly = dx * s + dy * c;
+        if (t > 0.25 && Math.abs(lx) < g.W) {
+          var top = g.H * Math.pow(Math.abs(lx) / g.W, 1.6) - 5;
+          if (ly > top && ly < g.H + 10) {
+            hits++;
+            if (lx < 0) runoffL++; else runoffR++;
+            if (splashes.length < 260) {
+              for (var n = 0; n < 2; n++) splashes.push({ x: p.x, y: p.y, vx: (Math.random() - 0.5) * 120 + (lx < 0 ? -30 : 30), vy: -60 - Math.random() * 90, life: 0.3 + Math.random() * 0.15 });
+            }
+            spawn(p, false);
+            continue;
+          }
+        }
+        if (p.y > gy + p.z * 44) {
+          if (Math.random() < 0.4 && ripples.length < 70) ripples.push({ x: p.x, y: gy + p.z * 44, r: 1, a: 0.5 });
+          spawn(p, false);
+        }
+      }
+      if (hits) audio.tick();
+      var thresh = state.rain === 'kosame' ? 2 : 5;
+      [[runoffL, -1], [runoffR, 1]].forEach(function (e) {
+        if (e[0] >= thresh && drips.length < 40) {
+          var x = e[1] * g.W * 0.99, y = g.H;
+          drips.push({ x: ux + x * Math.cos(tilt) - y * Math.sin(tilt), y: apexY + x * Math.sin(tilt) + y * Math.cos(tilt), vy: 40, z: Math.random() });
+          if (e[1] < 0) runoffL = 0; else runoffR = 0;
+        }
+      });
+
+      /* Pluie, deux plans de profondeur. */
+      var wx = r.wind / r.speed;
+      ctx.lineCap = 'round';
+      [[0, 0.5, 'rgba(176,196,224,.2)', 0.8], [0.5, 1.01, 'rgba(205,220,240,.42)', 1.1]].forEach(function (lay) {
+        ctx.strokeStyle = lay[2];
+        ctx.lineWidth = lay[3];
+        ctx.beginPath();
+        for (var k = 0; k < drops.length; k++) {
+          var d = drops[k];
+          if (d.d >= lay[0] && d.d < lay[1]) { ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - wx * d.len, d.y - d.len); }
+        }
+        ctx.stroke();
+      });
+
+      /* Ronds dans l'eau au sol : ils s'arrêtent sous le parapluie. */
+      for (i = ripples.length - 1; i >= 0; i--) {
+        p = ripples[i];
+        p.r += 34 * dt;
+        p.a -= 0.9 * dt;
+        if (p.a <= 0) { ripples.splice(i, 1); continue; }
+        ctx.strokeStyle = 'rgba(190,208,232,' + p.a.toFixed(3) + ')';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r, p.r * 0.28, 0, 0, TAU);
+        ctx.stroke();
+      }
+
+      drawUmbrella(g);
+
+      /* Éclats sur la toile. */
+      ctx.fillStyle = 'rgba(232,240,250,.8)';
+      for (i = splashes.length - 1; i >= 0; i--) {
+        p = splashes[i];
+        p.life -= dt;
+        if (p.life <= 0) { splashes.splice(i, 1); continue; }
+        p.vy += 520 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        ctx.fillRect(p.x, p.y, 1.5, 1.5);
+      }
+      /* Gouttes qui tombent du bord. */
+      ctx.fillStyle = 'rgba(218,232,248,.85)';
+      for (i = drips.length - 1; i >= 0; i--) {
+        p = drips[i];
+        p.vy += 1100 * dt;
+        p.y += p.vy * dt;
+        if (p.y > gy + p.z * 44) {
+          if (ripples.length < 70) ripples.push({ x: p.x, y: gy + p.z * 44, r: 2, a: 0.7 });
+          drips.splice(i, 1);
+          continue;
+        }
+        ctx.fillRect(p.x - 1, p.y - 3, 2, 6);
+      }
+    }
+
+    fit(canvas, function (cw, ch) {
+      w = cw; h = ch;
+      mobile = window.innerWidth <= 860;
+      L = Math.min(w * (mobile ? 0.46 : 0.27), h * 0.44, 340);
+      apexY = mobile ? 56 : h * 0.2;
+      gy = h - (mobile ? 46 : 74);
+      var b = bounds();
+      if (!placed) { ux = tx = mobile ? w / 2 : clamp(w * 0.68, b[0], b[1]); placed = true; }
+      else { tx = clamp(tx, b[0], b[1]); ux = clamp(ux, b[0], b[1]); }
+      fill();
+    });
+
+    function follow(e) {
+      var b = bounds();
+      tx = clamp(e.clientX - canvas.getBoundingClientRect().left, b[0], b[1]);
+      invalidate();
+    }
+    hero.addEventListener('pointermove', follow);
+    canvas.addEventListener('pointerdown', follow);
+    canvas.addEventListener('click', toggleOpen);
+    canvas.addEventListener('keydown', function (e) {
+      var b = bounds();
+      if (e.key === 'ArrowLeft') { tx = clamp(tx - 40, b[0], b[1]); e.preventDefault(); invalidate(); }
+      else if (e.key === 'ArrowRight') { tx = clamp(tx + 40, b[0], b[1]); e.preventDefault(); invalidate(); }
+      else if (e.key === 'Enter' || e.key === ' ') { toggleOpen(); e.preventDefault(); }
+    });
+    register({ frame: frame }, canvas);
+    return { refill: fill };
+  }
+
+  /* Dessin commun : le parapluie vu de dessous, de la première baleine au séchage. */
+  function drawTop(ctx, cx, cy, R, rot, stage, paper, motif) {
+    var ribP = clamp(stage), threadP = clamp(stage - 1), paperP = clamp(stage - 2), oilP = clamp(stage - 3), sunP = clamp(stage - 4);
+    var i, j, a, x, y;
+    if (sunP > 0) {
+      var sun = ctx.createRadialGradient(cx, cy, R * 0.4, cx, cy, R * 1.09);
+      sun.addColorStop(0, 'rgba(255,214,140,' + (0.42 * sunP).toFixed(3) + ')');
+      sun.addColorStop(1, 'rgba(255,214,140,0)');
+      ctx.fillStyle = sun;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.09, 0, TAU); ctx.fill();
+    }
+    if (paperP > 0) {
+      ctx.lineWidth = 0.7;
+      for (i = 0; i < N; i++) {
+        a = rot + i * DT;
+        var light = (0.82 + 0.2 * Math.cos(a + DT / 2 + 0.9)) * (i % 2 ? 1.05 : 0.95);
+        for (j = 0; j < BANDS.length - 1; j++) {
+          var s0 = Math.max(BANDS[j], 0.05), s1 = Math.min(BANDS[j + 1], paperP);
+          if (s0 >= s1) continue;
+          var c = motifColor(motif, paper, (BANDS[j] + BANDS[j + 1]) / 2, i * DT + DT / 2);
+          c = mix(c, WASHI, (1 - oilP) * 0.34);
+          ctx.fillStyle = ctx.strokeStyle = rgb(c, light);
+          ctx.beginPath();
+          ctx.arc(cx, cy, s1 * R, a, a + DT);
+          ctx.arc(cx, cy, s0 * R, a + DT, a, true);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        }
+      }
+      if (oilP > 0) {
+        var sh = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.38, R * 0.05, cx - R * 0.35, cy - R * 0.38, R * 1.1);
+        sh.addColorStop(0, 'rgba(255,246,226,' + (0.24 * oilP).toFixed(3) + ')');
+        sh.addColorStop(1, 'rgba(255,246,226,0)');
+        ctx.fillStyle = sh;
+        ctx.beginPath(); ctx.arc(cx, cy, R * paperP, 0, TAU); ctx.fill();
+      }
+      if (paperP >= 1) {
+        ctx.lineWidth = Math.max(1.5, R * 0.008);
+        ctx.strokeStyle = 'rgba(16,10,8,.55)';
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+      }
+    }
+    if (ribP > 0) {
+      var end = R * lerp(0.1, 1, ease(ribP));
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = rgb(BAMBOO, paperP > 0 ? 0.9 : 1);
+      ctx.lineWidth = Math.max(1, R * 0.0085);
+      ctx.beginPath();
+      for (i = 0; i < N; i++) {
+        a = rot + i * DT;
+        x = Math.cos(a); y = Math.sin(a);
+        ctx.moveTo(cx + x * R * 0.05, cy + y * R * 0.05);
+        ctx.lineTo(cx + x * end, cy + y * end);
+      }
+      ctx.stroke();
+    }
+    if (threadP > 0) {
+      var count = Math.ceil(N * threadP);
+      [[WASHI, 0.17, 0.26], [mix(paper, WASHI, 0.12), 0.26, 0.17], [WASHI, 0.1, 0.15]].forEach(function (d) {
+        ctx.strokeStyle = rgb(d[0], 1, 0.95);
+        ctx.lineWidth = Math.max(0.8, R * 0.0045);
+        ctx.beginPath();
+        for (i = 0; i <= count; i++) {
+          a = rot + i * DT;
+          var r = (i % 2 ? d[1] : d[2]) * R;
+          if (i === 0) ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+          else ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+        }
+        ctx.stroke();
+      });
+    }
+    if (ribP > 0) {
+      ctx.fillStyle = rgb(BAMBOO, 0.72);
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.058, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#2a1a12';
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.024, 0, TAU); ctx.fill();
+    }
+  }
+
+  /* Scène 2 et 3 : parapluie qu'on lance d'un geste. */
+  function topScene(canvas, getStage, getScale) {
+    var ctx = canvas.getContext('2d');
+    var w = 0, h = 0, rot = 0.4, angV = 0, stage = getStage(), scale = getScale();
+    var dragging = false, lastA = 0, lastT = 0, droplets = [];
+
+    function angleOf(e) {
+      var b = canvas.getBoundingClientRect();
+      return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2);
+    }
+    canvas.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      lastA = angleOf(e);
+      lastT = performance.now();
+      angV = 0;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* capture facultative */ }
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var a = angleOf(e), d = a - lastA;
+      if (d > PI) d -= TAU; else if (d < -PI) d += TAU;
+      var now = performance.now(), el = Math.max(8, now - lastT) / 1000;
+      rot += d;
+      angV = lerp(angV, clamp(d / el, -14, 14), 0.5);
+      lastA = a; lastT = now;
+      invalidate();
+    });
+    function end() { dragging = false; }
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+
+    function frame(dt) {
+      var targetStage = getStage(), targetScale = getScale(), i, p;
+      if (reduced) { stage = targetStage; scale = targetScale; angV = 0; }
+      else {
+        stage += (targetStage - stage) * clamp(dt * 3.2);
+        if (Math.abs(targetStage - stage) < 0.002) stage = targetStage;
+        scale += (targetScale - scale) * clamp(dt * 6);
+        if (!dragging) {
+          rot += angV * dt + 0.07 * dt;
+          angV *= Math.exp(-1.25 * dt);
+        }
+      }
+      var cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.455 * scale;
+      if (!reduced && !dragging && Math.abs(angV) > 2.2 && stage >= 2.6 && droplets.length < 180) {
+        var rate = Math.abs(angV) * 2.4 * dt * 6;
+        for (i = 0; i < rate; i++) {
+          var a = Math.random() * TAU, dir = angV > 0 ? 1 : -1, sp = R * Math.abs(angV) * 0.17;
+          droplets.push({
+            x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R,
+            vx: Math.cos(a) * sp * 0.75 - Math.sin(a) * sp * dir,
+            vy: Math.sin(a) * sp * 0.75 + Math.cos(a) * sp * dir,
+            life: 0.55 + Math.random() * 0.35, size: 1 + Math.random() * 1.8
+          });
+        }
+      }
+      ctx.clearRect(0, 0, w, h);
+      drawTop(ctx, cx, cy, R, rot, stage, paperOf(), state.motif);
+      for (i = droplets.length - 1; i >= 0; i--) {
+        p = droplets[i];
+        p.life -= dt;
+        if (p.life <= 0) { droplets.splice(i, 1); continue; }
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.vx *= 0.985; p.vy *= 0.985;
+        ctx.fillStyle = 'rgba(214,230,250,' + clamp(p.life * 1.6).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, TAU); ctx.fill();
+      }
+    }
+    fit(canvas, function (cw, ch) { w = cw; h = ch; });
+    register({ frame: frame }, canvas);
+  }
+
+  /* Interface */
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function press(attr, value) {
+    $$('[data-' + attr + ']').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-' + attr) === String(value)));
+    });
+  }
+  function priceOf() { return 240 + MOTIFS[state.motif].price + SIZES[state.size].price; }
+  function sync() {
+    press('color', state.color);
+    press('motif', state.motif);
+    press('size', state.size);
+    press('rain', state.rain);
+    press('step', state.step);
+    $$('[data-preset]').forEach(function (b) {
+      var p = PRESETS[b.dataset.preset];
+      b.setAttribute('aria-pressed', String(p.color === state.color && p.motif === state.motif));
+    });
+    document.documentElement.style.setProperty('--tint', COLORS[state.color].tint);
+    document.getElementById('price').textContent = priceOf() + ' €';
+    document.getElementById('weight').textContent = SIZES[state.size].weight + ' g';
+    document.getElementById('recap').textContent = '';
+    invalidate();
+  }
+  var openBtn = document.getElementById('toggleOpen');
+  function toggleOpen() {
+    state.open = !state.open;
+    openBtn.textContent = state.open ? 'Fermer le parapluie' : 'Ouvrir le parapluie';
+    invalidate();
+  }
+
+  var replayTimer = null;
+  function stopReplay() { if (replayTimer) { clearInterval(replayTimer); replayTimer = null; } }
+
+  function start(saved) {
+    ['color', 'motif', 'size', 'rain', 'step'].forEach(function (k) { if (saved && saved[k] !== undefined) state[k] = saved[k]; });
+
+    var hero = heroScene();
+    topScene(document.getElementById('build'), function () { return state.step + 1; }, function () { return 1; });
+    topScene(document.getElementById('preview'), function () { return 4; }, function () { return state.size / 96; });
+
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.dataset.preset) { state.color = PRESETS[b.dataset.preset].color; state.motif = PRESETS[b.dataset.preset].motif; }
+      else if (b.dataset.color) state.color = b.dataset.color;
+      else if (b.dataset.motif) state.motif = b.dataset.motif;
+      else if (b.dataset.size) state.size = Number(b.dataset.size);
+      else if (b.dataset.rain) { state.rain = b.dataset.rain; hero.refill(); audio.level(); }
+      else if (b.dataset.step) { stopReplay(); state.step = Number(b.dataset.step); }
+      else return;
+      sync();
+    });
+    openBtn.addEventListener('click', toggleOpen);
+
+    var soundBtn = document.getElementById('toggleSound');
+    soundBtn.addEventListener('click', function () {
+      try {
+        if (audio.on) { audio.stop(); soundBtn.textContent = 'Écouter la pluie'; soundBtn.setAttribute('aria-pressed', 'false'); }
+        else { audio.start(); soundBtn.textContent = 'Couper le son'; soundBtn.setAttribute('aria-pressed', 'true'); }
+      } catch (err) {
+        soundBtn.textContent = 'Son indisponible';
+        soundBtn.disabled = true;
+      }
+    });
+
+    document.getElementById('replay').addEventListener('click', function () {
+      stopReplay();
+      state.step = 0;
+      sync();
+      replayTimer = setInterval(function () {
+        if (state.step >= 4) { stopReplay(); return; }
+        state.step++;
+        sync();
+      }, 1500);
+    });
+
+    document.getElementById('reserve').addEventListener('click', function () {
+      document.getElementById('recap').textContent = 'Page de démonstration : aucune commande n\'est envoyée. Votre choix : ' + COLORS[state.color].name + ', motif ' + MOTIFS[state.motif].name + ', ' + state.size + ' cm, ' + priceOf() + ' €.';
+    });
+
+    sync();
+    last = performance.now();
+    if (reduced) invalidate(); else requestAnimationFrame(tick);
+
+    if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
+      window.claude.hot.snapshot(function () { return { color: state.color, motif: state.motif, size: state.size, rain: state.rain, step: state.step }; });
+    }
+  }
+
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>
