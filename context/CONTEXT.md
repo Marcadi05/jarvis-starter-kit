@@ -62,6 +62,7 @@ Liste des projets ou chantiers actifs sur lesquels je veux que Claude m'aide :
 - **Tests pratiques avec mes moyens actuels** : workflows IA simples, analyses de marché simulées, création de sites web avec différents outils, faute de budget pour lancer mes activités à grande échelle
 - **Apreneur Market** : marketplace connectant experts IA et diplômés d'une académie à des entreprises (homepage et prompt Claude Design dans `livrables/sites-web/`)
 - **Routine TikTok virale quotidienne** : routine cloud avec mémoire dans `tiktok-memory/log.md` pour alimenter la création de contenu
+- **Veille quotidienne marketing, pub et IA (depuis le 03/12/2026)** : routine cloud « DAILY MARKETING & AI INTELLIGENCE WATCH » (`trig_01Gy1RcpgBAcp46ZwzJetRyE`), chaque jour à 08h00 heure de Paris, Opus 5.5 + Firecrawl. Rapport à lire dans la session du jour sur claude.ai/code, archivé dans `veille-marketing/rapports/AAAA-MM-JJ.md` (sert aussi de mémoire anti-doublons). Objectif : culture pub, stratégies de marque, écosystème IA, utile pour les entretiens de stage et la future agence. Phase de test : plusieurs exécutions à valider avant de considérer le système comme définitif
 - **Clipper** : app locale qui découpe des vidéos YouTube longues en clips de 2 à 5 min et les publie sur une chaîne dédiée (`~/Developer/Clipper`, hors iCloud ; phase 1 codée le 30/10/2026)
 - **Side jobs rémunérés** : générer une épargne de départ (échanger mon temps contre de l'argent maintenant, avant de faire travailler l'argent pour moi plus tard)
 

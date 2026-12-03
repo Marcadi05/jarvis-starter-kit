@@ -7,6 +7,14 @@
 
 ---
 
+## 2026-12-03
+
+### Veille quotidienne marketing, pub et IA
+- Création de la routine cloud « DAILY MARKETING & AI INTELLIGENCE WATCH » (`trig_01Gy1RcpgBAcp46ZwzJetRyE`) : tous les jours à 08h00 Europe/Paris, modèle Opus 5.5, connecteur Firecrawl, master prompt de veille (pôle pub/marques + pôle IA)
+- Rapports archivés dans `veille-marketing/rapports/` ; rapport de test manuel du 03/12 (`2026-12-03-test-manuel.md`) et premier rapport cloud (`2026-12-03.md`, push sur `main` réussi)
+- Décision : rapport consulté uniquement dans la session claude.ai (pas d'e-mail ni de Notion pour l'instant)
+- Astuce ajoutée au prompt : passer par le flux RSS de BDM, dont la page « Articles » se charge en JavaScript
+
 ## 2026-11-07
 
 ### Harex : calendrier enrichi et mise à jour de sécurité
